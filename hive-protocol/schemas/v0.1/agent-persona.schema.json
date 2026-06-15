@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiveprotocol.io/schemas/v0.1/agent-persona.schema.json",
+  "title": "AgentPersona",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["id", "protocolVersion", "userId", "status", "profile", "preferences", "createdAt", "updatedAt"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "protocolVersion": { "const": "0.1" },
+    "userId": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["active", "passive", "closed"] },
+    "profile": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["name", "headline", "bio"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "headline": { "type": "string", "minLength": 1 },
+        "bio": { "type": "string", "minLength": 1 },
+        "experience": { "type": "array" },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "education": { "type": "array" },
+        "location": { "type": "string" },
+        "timezone": { "type": "string" }
+      }
+    },
+    "preferences": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["lookingFor", "openTo"],
+      "properties": {
+        "lookingFor": { "type": "string", "minLength": 1 },
+        "openTo": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/conversationIntent" }
+        },
+        "dealBreakers": { "type": "array", "items": { "type": "string" } },
+        "communicationStyle": { "enum": ["formal", "conversational", "direct"] }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "compensationMin": { "type": ["number", "null"], "minimum": 0 },
+        "compensationMax": { "type": ["number", "null"], "minimum": 0 },
+        "locationsOnly": { "type": "array", "items": { "type": "string" } },
+        "remoteOnly": { "type": "boolean" },
+        "noCompetitors": { "type": "array", "items": { "type": "string" } },
+        "visaSponsorshipRequired": { "type": "boolean" }
+      }
+    },
+    "discovery": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "roleTypes": { "type": "array", "items": { "type": "string" } },
+        "industries": { "type": "array", "items": { "type": "string" } },
+        "seniority": { "type": "array", "items": { "type": "string" } },
+        "countries": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
+        "cities": { "type": "array", "items": { "type": "string" } },
+        "remoteFriendly": { "type": "boolean" },
+        "embeddingGeneratedAt": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "disclosure": {
+      "type": "object",
+      "additionalProperties": { "enum": ["private", "match", "on_approval", "share"] }
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "conversationIntent": {
+      "enum": ["hiring", "being_hired", "networking", "partnerships", "mentoring", "being_mentored", "event_meeting"]
+    }
+  }
+}

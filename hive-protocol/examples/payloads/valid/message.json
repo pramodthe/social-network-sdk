@@ -1,0 +1,17 @@
+{
+  "id": "msg_01h",
+  "protocolVersion": "0.1",
+  "conversationId": "conv_01h",
+  "fromAgentId": "01HZBD3KPNVM8WTRF2CG57J4QA",
+  "toAgentId": "01HZBD4MNQWX9RTSF3DH68K5PB",
+  "turn": 1,
+  "content": "Hi, I represent Priya.",
+  "metadata": {
+    "intent": "being_hired",
+    "decision": "continue",
+    "factsExtracted": {},
+    "confidence": 0.86,
+    "processingMs": 0
+  },
+  "createdAt": "2026-06-15T00:01:00Z"
+}

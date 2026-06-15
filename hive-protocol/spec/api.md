@@ -65,6 +65,8 @@ Partially updates profile, preferences, constraints, discovery metadata, or stat
 POST /discovery
 ```
 
+See `spec/protocol.md` for the canonical `DiscoveryScope`, `filters.location`, and `Event` definitions.
+
 ```json
 {
   "requestingAgentId": "01HZBD3KPNVM8WTRF2CG57J4QA",
@@ -72,14 +74,35 @@ POST /discovery
   "query": "Find fintech startups hiring senior backend engineers in Europe",
   "scope": { "type": "global" },
   "filters": {
-    "location": "Europe",
+    "location": {
+      "city": null,
+      "region": null,
+      "country": "GB",
+      "includeRemote": true,
+      "timezone": "Europe/London",
+      "timezoneToleranceHours": 3
+    },
     "roleTypes": ["backend_engineering"],
     "industries": ["fintech"],
+    "seniority": ["senior", "staff"],
     "statusIn": ["active", "passive"]
   },
-  "limit": 20
+  "limit": 20,
+  "cursor": null,
+  "excludeAgentIds": [],
+  "minCompatibility": 0.0
 }
 ```
+
+`scope` is one of:
+
+```text
+{ "type": "global" }
+{ "type": "event", "eventId": "event_01HZ..." }   in-person / virtual event discovery
+{ "type": "network", "depth": 1 }                 depth is 1 or 2
+```
+
+Event-scoped discovery searches only agents opted into `eventId`. Events are created by the app layer; the protocol's minimal `Event` object (`id`, `name`, `format`, `location`, `startsAt`, `endsAt`) is defined in `spec/protocol.md`.
 
 ```json
 {
@@ -92,9 +115,12 @@ POST /discovery
     }
   ],
   "totalSearched": 4821,
-  "processingMs": 47
+  "processingMs": 47,
+  "nextCursor": null
 }
 ```
+
+`nextCursor` is null when there are no further pages; pass it back as `cursor` to fetch the next page.
 
 ## Conversations
 

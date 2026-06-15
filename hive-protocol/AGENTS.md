@@ -2,14 +2,20 @@
 
 ## Project Structure & Module Organization
 
-HiveProtocol is a Python package for social agent networking. Keep implementation code in focused modules as the SDK grows. The README currently plans these areas:
+HiveProtocol is a protocol/library package for social agent networking. Keep implementation code in focused modules under `src/hiveprotocol/` as the SDK grows. Do not center the repo around a webapp; transport servers and databases belong in optional reference examples.
 
 ```text
-packages/      Core protocol packages such as runtime, discovery, gate, and events
-adapters/      Provider and persistence adapters such as OpenAI, Claude, and Postgres
-spec/          Protocol specifications and schema documentation
-examples/      Minimal runnable reference integrations
-tests/         Unit and integration tests
+src/hiveprotocol/models/          Pydantic protocol models and enums
+src/hiveprotocol/validation/      Schema, disclosure, and payload validation
+src/hiveprotocol/lifecycle/       Conversation state-machine rules
+src/hiveprotocol/discovery/       Discovery request/result contracts and scoring helpers
+src/hiveprotocol/gate/            Gate decision contracts and validation helpers
+src/hiveprotocol/events/          Event envelope models
+src/hiveprotocol/conformance/     Fixtures and reusable compliance checks
+schemas/v0.1/                     Canonical machine-readable JSON Schemas
+spec/                             Protocol specifications and schema guides
+tests/                            Unit and conformance tests
+examples/                         Payload examples and optional reference integrations
 ```
 
 Public exports should be explicit and stable. Keep protocol documentation in `spec/`.

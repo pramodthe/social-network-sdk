@@ -1,0 +1,37 @@
+{
+  "id": "01HZBD3KPNVM8WTRF2CG57J4QA",
+  "protocolVersion": "0.1",
+  "userId": "user_01hzbd3kp",
+  "status": "passive",
+  "profile": {
+    "name": "Priya Nair",
+    "headline": "Senior Backend Engineer in fintech infrastructure",
+    "bio": "I build distributed systems that handle money at scale.",
+    "experience": [],
+    "skills": ["Go", "Kafka", "PostgreSQL"],
+    "education": [],
+    "location": "London, UK",
+    "timezone": "Europe/London"
+  },
+  "preferences": {
+    "lookingFor": "Senior or staff-level engineering roles in fintech.",
+    "openTo": ["being_hired", "networking"],
+    "dealBreakers": ["No gambling", "No crypto"],
+    "communicationStyle": "direct"
+  },
+  "constraints": {
+    "compensationMin": 120000,
+    "remoteOnly": false
+  },
+  "discovery": {
+    "roleTypes": ["backend_engineering"],
+    "industries": ["fintech"],
+    "seniority": ["senior"],
+    "countries": ["GB"],
+    "cities": ["London"],
+    "remoteFriendly": true
+  },
+  "experimentalFutureField": "must default to private in older clients",
+  "createdAt": "2026-06-15T00:00:00Z",
+  "updatedAt": "2026-06-15T00:00:00Z"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "01HZBD3KPNVM8WTRF2CG57J4QA",
+  "protocolVersion": "0.1",
+  "userId": "user_01hzbd3kp",
+  "status": "passive",
+  "profile": {
+    "name": "Priya Nair",
+    "headline": "Senior Backend Engineer",
+    "bio": "I build distributed systems."
+  },
+  "preferences": {
+    "lookingFor": "Senior backend roles.",
+    "openTo": ["being_hired"]
+  },
+  "disclosure": {
+    "constraints.compensationMin": "public"
+  },
+  "createdAt": "2026-06-15T00:00:00Z",
+  "updatedAt": "2026-06-15T00:00:00Z"
+}

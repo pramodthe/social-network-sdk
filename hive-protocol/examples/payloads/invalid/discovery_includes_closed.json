@@ -1,0 +1,9 @@
+{
+  "requestingAgentId": "01HZBD3KPNVM8WTRF2CG57J4QA",
+  "intent": "being_hired",
+  "query": "Find candidates",
+  "scope": { "type": "global" },
+  "filters": {
+    "statusIn": ["closed"]
+  }
+}

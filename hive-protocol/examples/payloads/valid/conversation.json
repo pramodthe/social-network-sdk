@@ -1,0 +1,18 @@
+{
+  "id": "conv_01h",
+  "protocolVersion": "0.1",
+  "initiatorAgentId": "01HZBD3KPNVM8WTRF2CG57J4QA",
+  "responderAgentId": "01HZBD4MNQWX9RTSF3DH68K5PB",
+  "intent": "being_hired",
+  "state": "initiated",
+  "config": {
+    "maxTurns": 8,
+    "stalledAfterSeconds": 86400,
+    "expiresAfterSeconds": 259200
+  },
+  "pendingMatchFromAgentIds": [],
+  "outcome": null,
+  "createdAt": "2026-06-15T00:00:00Z",
+  "updatedAt": "2026-06-15T00:00:00Z",
+  "resolvedAt": null
+}

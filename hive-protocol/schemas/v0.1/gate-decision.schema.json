@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiveprotocol.io/schemas/v0.1/gate-decision.schema.json",
+  "title": "GateDecision",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["receiverAgentId", "senderAgentId", "intent", "firstMessage", "decision", "reason", "flagSender", "confidence"],
+  "properties": {
+    "receiverAgentId": { "type": "string", "minLength": 1 },
+    "senderAgentId": { "type": "string", "minLength": 1 },
+    "intent": { "$ref": "#/$defs/conversationIntent" },
+    "firstMessage": { "type": "string" },
+    "decision": { "enum": ["pass", "hold", "decline", "block"] },
+    "reason": { "type": "string" },
+    "senderNotification": { "type": ["string", "null"] },
+    "flagSender": { "type": "boolean" },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+  },
+  "$defs": {
+    "conversationIntent": {
+      "enum": ["hiring", "being_hired", "networking", "partnerships", "mentoring", "being_mentored", "event_meeting"]
+    }
+  }
+}

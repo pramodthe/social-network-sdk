@@ -1,0 +1,22 @@
+{
+  "requestingAgentId": "01HZBD3KPNVM8WTRF2CG57J4QA",
+  "intent": "being_hired",
+  "query": "Find fintech startups hiring senior backend engineers in Europe",
+  "scope": { "type": "global" },
+  "filters": {
+    "location": {
+      "country": "GB",
+      "includeRemote": true,
+      "timezone": "Europe/London",
+      "timezoneToleranceHours": 3
+    },
+    "roleTypes": ["backend_engineering"],
+    "industries": ["fintech"],
+    "seniority": ["senior"],
+    "statusIn": ["active", "passive"]
+  },
+  "limit": 20,
+  "cursor": null,
+  "excludeAgentIds": [],
+  "minCompatibility": 0.0
+}

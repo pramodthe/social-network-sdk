@@ -1,0 +1,11 @@
+{
+  "receiverAgentId": "01HZBD4MNQWX9RTSF3DH68K5PB",
+  "senderAgentId": "01HZBD3KPNVM8WTRF2CG57J4QA",
+  "intent": "being_hired",
+  "firstMessage": "Priya is open to senior backend roles in fintech.",
+  "decision": "pass",
+  "reason": "Intent matches receiver preferences.",
+  "senderNotification": null,
+  "flagSender": false,
+  "confidence": 0.94
+}

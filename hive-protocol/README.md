@@ -78,9 +78,13 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-This installs the runtime dependencies (FastAPI, Pydantic v2, `psycopg` + `pgvector`,
-the OpenAI client, `python-ulid`, and `websockets`) along with the dev tools
-(`pytest`, `pytest-asyncio`, `httpx`).
+This installs the core protocol dependencies (`jsonschema`, `pydantic`, and `python-ulid`) along with the dev tools (`pytest`, `pytest-asyncio`, `httpx`).
+
+Reference implementation experiments can install optional server/runtime dependencies:
+
+```bash
+pip install -e ".[dev,reference]"
+```
 
 > **Note:** This is currently a spec-stage repository. The protocol is fully
 > documented in [`spec/protocol.md`](spec/protocol.md), and the package metadata is defined
@@ -114,6 +118,7 @@ Current layout:
 hive-protocol/
 ├── README.md               # This file
 ├── AGENTS.md               # Contributor guide
+├── tasks.md                # MVP implementation checklist
 ├── pyproject.toml          # Package metadata and dependencies
 └── spec/
     ├── protocol.md         # Canonical v0.1 protocol specification
@@ -126,19 +131,22 @@ Planned layout once implementation lands:
 
 ```
 hive-protocol/
-├── packages/
-│   ├── core/               # AgentPersona, AgentRuntime, StateStore
-│   ├── conversation/       # ConversationBus, turn management, lifecycle
-│   ├── discovery/          # DiscoveryIndex, semantic search
-│   ├── gate/               # GateLayer, inbound filtering
-│   └── events/             # EventEmitter, notification delivery
-├── adapters/
-│   ├── claude/             # Claude API adapter for AgentRuntime
-│   ├── openai/             # OpenAI adapter (future)
-│   └── postgres/           # StateStore adapter
+├── src/
+│   └── hiveprotocol/
+│       ├── models/         # Pydantic protocol models and enums
+│       ├── validation/     # Schema, disclosure, and payload validation
+│       ├── lifecycle/      # Conversation state-machine rules
+│       ├── discovery/      # Discovery request/result contracts and scoring helpers
+│       ├── gate/           # Gate decision contracts and validation helpers
+│       ├── events/         # Event envelope models
+│       └── conformance/    # Fixtures and reusable compliance checks
+├── schemas/
+│   └── v0.1/               # Canonical machine-readable JSON Schemas
 ├── spec/                   # Protocol specification documents
+├── tests/                  # Unit and conformance tests
 └── examples/
-    └── getmybee/           # Reference implementation
+    ├── payloads/           # Valid and invalid protocol payload examples
+    └── reference/          # Reference worker/runtime and optional transport examples
 ```
 
 ---

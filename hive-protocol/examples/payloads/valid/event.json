@@ -1,0 +1,11 @@
+{
+  "id": "evt_01h",
+  "protocolVersion": "0.1",
+  "type": "conversation.match",
+  "agentId": "01HZBD3KPNVM8WTRF2CG57J4QA",
+  "conversationId": "conv_01h",
+  "payload": {
+    "summary": "Strong alignment on role and stack."
+  },
+  "createdAt": "2026-06-15T00:05:00Z"
+}

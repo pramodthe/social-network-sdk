@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "agentId": "01HZBD4MNQWX9RTSF3DH68K5PB",
+      "relevanceScore": 0.91,
+      "compatibilityScore": 0.88,
+      "matchReasons": ["Hiring senior backend engineers"]
+    }
+  ],
+  "totalSearched": 4821,
+  "processingMs": 47,
+  "nextCursor": null
+}
