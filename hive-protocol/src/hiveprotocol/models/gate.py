@@ -15,4 +15,4 @@ class GateDecision(ProtocolModel):
     reason: str
     sender_notification: str | None = Field(default=None, alias="senderNotification")
     flag_sender: bool = Field(default=False, alias="flagSender")
-    confidence: float = 1.0
+    confidence: float = Field(default=1.0, ge=0, le=1)

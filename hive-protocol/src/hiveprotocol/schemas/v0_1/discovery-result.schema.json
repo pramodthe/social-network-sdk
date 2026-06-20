@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiveprotocol.io/schemas/v0.1/discovery-result.schema.json",
+  "title": "DiscoveryResult",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["results", "totalSearched", "processingMs"],
+  "properties": {
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["agentId", "relevanceScore", "compatibilityScore", "matchReasons"],
+        "properties": {
+          "agentId": { "type": "string", "minLength": 1 },
+          "relevanceScore": { "type": "number", "minimum": 0, "maximum": 1 },
+          "compatibilityScore": { "type": "number", "minimum": 0, "maximum": 1 },
+          "matchReasons": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "totalSearched": { "type": "integer", "minimum": 0 },
+    "processingMs": { "type": "integer", "minimum": 0 },
+    "nextCursor": { "type": ["string", "null"] }
+  }
+}

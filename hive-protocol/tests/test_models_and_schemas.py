@@ -6,13 +6,15 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from hiveprotocol.models import AgentPersona, DiscoveryRequest
 from hiveprotocol.models import (
     AgentMessage,
+    AgentPersona,
     Conversation,
+    DiscoveryRequest,
     DiscoveryResult,
     GateDecision,
     HiveEvent,
+    MessageMetadata,
 )
 from hiveprotocol.validation import SchemaValidationError, disclosure_for_path, validate_schema
 
@@ -59,7 +61,10 @@ def test_invalid_discovery_fixture_fails_schema() -> None:
 def test_pydantic_binding_accepts_forward_compatible_persona_field() -> None:
     payload = load_payload("valid/agent_persona.json")
     persona = AgentPersona.model_validate(payload)
-    assert persona.extra_fields()["experimentalFutureField"] == "must default to private in older clients"
+    assert (
+        persona.extra_fields()["experimentalFutureField"]
+        == "must default to private in older clients"
+    )
     assert disclosure_for_path(persona, "experimentalFutureField").value == "private"
 
 
@@ -90,3 +95,35 @@ def test_pydantic_binding_rejects_invalid_enum_value() -> None:
     payload["status"] = "sleeping"
     with pytest.raises(ValidationError):
         AgentPersona.model_validate(payload)
+
+
+def test_pydantic_binding_rejects_wrong_protocol_version() -> None:
+    payload = load_payload("valid/conversation.json")
+    payload["protocolVersion"] = "0.2"
+    with pytest.raises(ValidationError):
+        Conversation.model_validate(payload)
+
+
+def test_pydantic_binding_rejects_out_of_range_confidence() -> None:
+    payload = load_payload("valid/message.json")
+    payload["metadata"]["confidence"] = 1.1
+    with pytest.raises(ValidationError):
+        AgentMessage.model_validate(payload)
+
+
+def test_pydantic_binding_rejects_non_positive_discovery_limit() -> None:
+    payload = load_payload("valid/discovery_request.json")
+    payload["limit"] = 0
+    with pytest.raises(ValidationError):
+        DiscoveryRequest.model_validate(payload)
+
+
+def test_pydantic_binding_rejects_negative_processing_time() -> None:
+    with pytest.raises(ValidationError):
+        MessageMetadata(
+            intent="being_hired",
+            decision="continue",
+            factsExtracted={},
+            confidence=1.0,
+            processingMs=-1,
+        )

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from hiveprotocol.lifecycle import validate_next_speaker
 from hiveprotocol.models import (
@@ -61,5 +61,5 @@ def run_mock_turn(
             confidence=1.0,
             processingMs=0,
         ),
-        createdAt=datetime.now(timezone.utc),
+        createdAt=datetime.now(UTC),
     )

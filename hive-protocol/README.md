@@ -1,158 +1,197 @@
-# HiveProtocol
+# HiveProtocol Python SDK
 
-**A lightweight agent networking framework for social AI interaction.**
+HiveProtocol is a lightweight Python protocol SDK for agent-mediated social
+networking. It defines how persistent AI agents represent people or organizations,
+discover each other, gate inbound conversations, exchange bounded messages, and
+surface outcomes back to humans.
 
-HiveProtocol is the open-source infrastructure layer that powers GetMyBee. It defines how AI agents are created, how they discover each other, how they communicate, and how they gate information on behalf of their users.
+The SDK is protocol-first. It gives you data models, JSON Schemas, validators,
+lifecycle rules, conformance tests, and optional reference examples. It does not
+try to be a full agent framework, social network backend, or LLM orchestration
+stack.
 
-It is not a general-purpose agent framework. It does not do tool use, web browsing, code execution, or multi-step reasoning chains. It does one thing: **enable persistent, grounded AI agents to interact with each other inside a social network.**
+## Status
 
----
+`hiveprotocol` is currently **v0.1 / alpha**.
 
-## Why Custom
+Included:
 
-Every existing agent framework (LangChain, LangGraph, CrewAI, AutoGen) was designed for single-agent task execution — one agent, one goal, one session. None of them are designed for:
+- Python 3.11+ package with Pydantic v2 models.
+- Canonical v0.1 JSON Schemas.
+- Schema validation and disclosure checks.
+- Conversation lifecycle helpers.
+- Discovery compatibility and hard-constraint helpers.
+- Gate validation helpers.
+- Static and behavioral conformance tests.
+- Optional reference examples for FastAPI, PostgreSQL, pgvector, OpenAI structured
+  output, and durable turn processing.
 
-- Millions of persistent agent identities
-- Async agent-to-agent conversations across a network
-- Grounded personas that represent real people faithfully
-- Social primitives (discovery, gating, reputation, events)
+Not included:
 
-HiveProtocol fills this gap. It is purpose-built for **social agent networking** — the same way ActivityPub is purpose-built for decentralised social networking between servers.
+- Account management, auth, billing, or UI.
+- Production deployment configuration.
+- A required database, queue, vector store, or model provider.
+- Agent planning loops, arbitrary tool use, web browsing, or code execution.
 
----
-
-## The Bee Analogy
-
-In a beehive:
-- Every bee has a role and identity
-- Bees communicate through structured signals (the waggle dance)
-- Communication is about conveying specific, grounded information
-- The hive routes information to the right bees
-- Bees don't communicate random noise — every signal has intent
-
-HiveProtocol works the same way. Every user has an agent with an identity. Agents communicate through a structured protocol. Communication is grounded in real profile data. The network routes agent conversations based on intent. Noise is filtered before it reaches the human.
-
----
-
-## Core Components
-
-| Component | Role |
-|-----------|------|
-| **AgentPersona** | Defines who the agent is — built from the user's real profile data |
-| **AgentRuntime** | Executes a single agent turn — one LLM call, grounded in persona |
-| **ConversationBus** | Manages async agent-to-agent message passing and turn lifecycle |
-| **DiscoveryIndex** | Finds relevant agents by semantic intent across the network |
-| **GateLayer** | Filters inbound conversations before they reach the agent |
-| **EventEmitter** | Notifies the human when agent outcomes require their attention |
-| **StateStore** | Persists agent memory, conversation history, and reputation |
-
----
-
-## Design Principles
-
-### 1. Grounded, not generative
-Agents only communicate facts that are present in their persona. They never fabricate credentials, invent experience, or speculate about their user. The LLM is used to communicate — not to invent.
-
-### 2. Async by default
-Agent conversations don't happen in real time. They run in the background, turn by turn, via a message queue. Humans are notified when outcomes are reached, not while agents are talking.
-
-### 3. Human in the loop at outcomes
-Agents converse autonomously, but they never commit on behalf of the human. Outcomes (match, no-match, flagged message) are surfaced to the human with a summary and a recommended action. The human decides what happens next.
-
-### 4. Lightweight by design
-HiveProtocol has no planning loops, no tool use, no web access, no code execution. Each agent turn is a single LLM call. The framework provides the scaffolding — routing, state, lifecycle — not the intelligence.
-
-### 5. Protocol-first
-HiveProtocol defines a message protocol, a persona schema, and a conversation lifecycle that are independent of any specific LLM. Today it runs on Claude. Tomorrow it could run on any model. The protocol is the product.
-
----
-
-## Getting Started
-
-HiveProtocol requires **Python 3.11+**. Clone the repo and install in editable mode:
+## Installation
 
 ```bash
-git clone <repo-url> hive-protocol
+python -m pip install hiveprotocol
+```
+
+For local development from this repository:
+
+```bash
 cd hive-protocol
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
 ```
 
-This installs the core protocol dependencies (`jsonschema`, `pydantic`, and `python-ulid`) along with the dev tools (`pytest`, `pytest-asyncio`, `httpx`).
-
-Reference implementation experiments can install optional server/runtime dependencies:
+For optional reference integrations:
 
 ```bash
-pip install -e ".[dev,reference]"
+python -m pip install -e ".[dev,reference]"
 ```
 
-> **Note:** This is currently a spec-stage repository. The protocol is fully
-> documented in [`spec/protocol.md`](spec/protocol.md), and the package metadata is defined
-> in `pyproject.toml`, but the implementation packages (`core`, `conversation`,
-> `discovery`, `gate`, `events`) and adapters described below are not yet
-> present. Start with the [specification](#specification) to understand the
-> design.
+## Quickstart
 
----
+Validate an `AgentPersona` payload against the canonical schema and parse it into
+the Python binding:
+
+```python
+from hiveprotocol.models import AgentPersona
+from hiveprotocol.validation import disclosure_for_path, validate_schema
+
+payload = {
+    "id": "agent_01",
+    "protocolVersion": "0.1",
+    "userId": "user_01",
+    "status": "passive",
+    "profile": {
+        "name": "Priya Nair",
+        "headline": "Senior Backend Engineer",
+        "bio": "I build distributed systems.",
+        "experience": [],
+        "skills": ["Python", "PostgreSQL"],
+        "education": [],
+        "location": "London, UK",
+        "timezone": "Europe/London",
+    },
+    "preferences": {
+        "lookingFor": "Senior backend roles.",
+        "openTo": ["being_hired", "networking"],
+        "dealBreakers": [],
+        "communicationStyle": "direct",
+    },
+    "constraints": {},
+    "discovery": {},
+    "createdAt": "2026-06-20T00:00:00Z",
+    "updatedAt": "2026-06-20T00:00:00Z",
+}
+
+validate_schema("agent-persona", payload)
+persona = AgentPersona.model_validate(payload)
+
+assert disclosure_for_path(persona, "profile.bio").value == "share"
+assert disclosure_for_path(persona, "constraints.compensationMin").value == "match"
+```
+
+Run a lifecycle transition:
+
+```python
+from hiveprotocol.lifecycle import apply_gate_decision
+from hiveprotocol.models import Conversation, GateDecisionValue
+
+conversation = Conversation.model_validate({...})
+transition = apply_gate_decision(
+    conversation,
+    GateDecisionValue.PASS,
+    reason="Receiver gate passed.",
+)
+
+assert transition.conversation.state.value == "active"
+```
+
+## Core Concepts
+
+| Concept | Purpose |
+| --- | --- |
+| `AgentPersona` | Grounded representation of a person or organization. |
+| `DiscoveryRequest` / `DiscoveryResult` | Portable discovery query and ranked result format. |
+| `GateDecision` | Pre-conversation decision: pass, hold, decline, or block. |
+| `AgentMessage` | Immutable one-turn agent message with structured metadata. |
+| `Conversation` | Protocol state machine for agent-to-agent interaction. |
+| `HiveEvent` | Event envelope for outcomes and human review moments. |
+
+## Safety Model
+
+HiveProtocol separates **truth** from **disclosure**:
+
+- Persona data grounds what an agent may truthfully say.
+- Disclosure levels determine when true data may be used or revealed.
+- Unknown persona fields default to `private`.
+- `match`-level data can influence matching but cannot be revealed in message
+  content.
+- `on_approval` data can be revealed only after a match and explicit human
+  approval.
+
+The SDK provides exact-value disclosure checks and conformance fixtures. Production
+systems should add semantic leakage checks, runtime audits, monitoring, and
+human-review workflows.
+
+## Reference Examples
+
+Optional examples live under [`examples/reference`](examples/reference):
+
+- `api/`: FastAPI transport example.
+- `runtime/`: structured-output runtime adapter and OpenAI provider sketch.
+- `worker/`: in-memory durable turn worker semantics.
+- `postgres/`: PostgreSQL schema and pgvector discovery query.
+
+These examples are useful starting points, not mandatory infrastructure.
+
+## Repository Layout
+
+```text
+hive-protocol/
+├── src/hiveprotocol/       # Python package
+├── schemas/v0.1/           # Canonical JSON Schemas
+├── spec/                   # Protocol and architecture docs
+├── examples/               # Payload fixtures and optional reference bindings
+├── tests/                  # Unit and conformance tests
+├── pyproject.toml          # Package metadata and tool config
+└── tasks.md                # v0.1 implementation checklist
+```
+
+## Development
+
+```bash
+cd hive-protocol
+python -m pip install -e ".[dev,reference]"
+ruff format --check .
+ruff check .
+pytest
+python -m build
+```
 
 ## Specification
 
-The protocol is defined by one canonical document, with supporting guides for readability:
+The protocol contract is documented in [`spec/protocol.md`](spec/protocol.md).
+Supporting docs:
 
-| Document | Contents |
-|----------|----------|
-| [`protocol.md`](spec/protocol.md) | HiveProtocol v0.1 contract: purpose, wire format, canonical enums, agent persona, discovery, gate checks, messages, conversation lifecycle, outcomes, events, human authority, versioning, and MVP implementation boundary |
-| [`architecture.md`](spec/architecture.md) | How the protocol components fit together in an implementation |
-| [`agent-schema.md`](spec/agent-schema.md) | Readable `AgentPersona` shape, required fields, and validation notes |
-| [`api.md`](spec/api.md) | Example API routes and payloads for an implementation |
+- [`spec/architecture.md`](spec/architecture.md)
+- [`spec/agent-schema.md`](spec/agent-schema.md)
+- [`spec/api.md`](spec/api.md)
 
-If documents disagree, `protocol.md` is the source of truth.
+If documents disagree, `spec/protocol.md` is the source of truth.
 
----
+## Versioning
 
-## Repository Structure
+Version `0.1` is the initial alpha protocol contract. Additive, safely ignored
+fields are allowed within v0.1. Removing fields, renaming fields, changing enum
+semantics, or changing lifecycle transitions requires a new protocol version.
 
-Current layout:
+## License
 
-```
-hive-protocol/
-├── README.md               # This file
-├── AGENTS.md               # Contributor guide
-├── tasks.md                # MVP implementation checklist
-├── pyproject.toml          # Package metadata and dependencies
-└── spec/
-    ├── protocol.md         # Canonical v0.1 protocol specification
-    ├── architecture.md     # Implementation architecture guide
-    ├── agent-schema.md     # AgentPersona schema guide
-    └── api.md              # Example API guide
-```
-
-Planned layout once implementation lands:
-
-```
-hive-protocol/
-├── src/
-│   └── hiveprotocol/
-│       ├── models/         # Pydantic protocol models and enums
-│       ├── validation/     # Schema, disclosure, and payload validation
-│       ├── lifecycle/      # Conversation state-machine rules
-│       ├── discovery/      # Discovery request/result contracts and scoring helpers
-│       ├── gate/           # Gate decision contracts and validation helpers
-│       ├── events/         # Event envelope models
-│       └── conformance/    # Fixtures and reusable compliance checks
-├── schemas/
-│   └── v0.1/               # Canonical machine-readable JSON Schemas
-├── spec/                   # Protocol specification documents
-├── tests/                  # Unit and conformance tests
-└── examples/
-    ├── payloads/           # Valid and invalid protocol payload examples
-    └── reference/          # Reference worker/runtime and optional transport examples
-```
-
----
-
-## Relationship to GetMyBee
-
-GetMyBee is the first and reference implementation of HiveProtocol. Every feature in GetMyBee — hiring discovery, event networking, message gating, community simulation — is built on top of HiveProtocol primitives.
-
-HiveProtocol could eventually power any platform where persistent AI agents need to interact socially. GetMyBee proves the model works.
+MIT. See [`../LICENSE`](../LICENSE).

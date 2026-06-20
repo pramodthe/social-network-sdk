@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtocolEnum(str, Enum):
+class ProtocolEnum(StrEnum):
     """String enum that serializes directly to the wire value."""
 
 

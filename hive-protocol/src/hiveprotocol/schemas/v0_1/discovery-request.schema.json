@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiveprotocol.io/schemas/v0.1/discovery-request.schema.json",
+  "title": "DiscoveryRequest",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["requestingAgentId", "intent", "query", "scope"],
+  "properties": {
+    "requestingAgentId": { "type": "string", "minLength": 1 },
+    "intent": { "$ref": "#/$defs/conversationIntent" },
+    "query": { "type": "string", "minLength": 1 },
+    "scope": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": { "type": { "const": "global" } },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": ["type", "eventId"],
+          "properties": { "type": { "const": "event" }, "eventId": { "type": "string", "minLength": 1 } },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": ["type", "depth"],
+          "properties": { "type": { "const": "network" }, "depth": { "enum": [1, 2] } },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "location": {
+          "type": ["object", "null"],
+          "additionalProperties": true,
+          "properties": {
+            "city": { "type": ["string", "null"] },
+            "region": { "type": ["string", "null"] },
+            "country": { "type": ["string", "null"], "pattern": "^[A-Z]{2}$" },
+            "includeRemote": { "type": "boolean" },
+            "timezone": { "type": ["string", "null"] },
+            "timezoneToleranceHours": { "type": ["integer", "null"], "minimum": 0 }
+          }
+        },
+        "roleTypes": { "type": "array", "items": { "type": "string" } },
+        "industries": { "type": "array", "items": { "type": "string" } },
+        "seniority": { "type": "array", "items": { "type": "string" } },
+        "statusIn": {
+          "type": "array",
+          "items": { "enum": ["active", "passive"] }
+        }
+      }
+    },
+    "limit": { "type": "integer", "minimum": 1 },
+    "cursor": { "type": ["string", "null"] },
+    "excludeAgentIds": { "type": "array", "items": { "type": "string" } },
+    "minCompatibility": { "type": "number", "minimum": 0, "maximum": 1 }
+  },
+  "$defs": {
+    "conversationIntent": {
+      "enum": ["hiring", "being_hired", "networking", "partnerships", "mentoring", "being_mentored", "event_meeting"]
+    }
+  }
+}

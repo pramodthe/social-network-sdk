@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import Field
 
@@ -78,7 +78,7 @@ class DiscoveryMetadata(ProtocolModel):
 
 class AgentPersona(ProtocolModel):
     id: str
-    protocol_version: str = Field(default="0.1", alias="protocolVersion")
+    protocol_version: Literal["0.1"] = Field(default="0.1", alias="protocolVersion")
     user_id: str = Field(alias="userId")
     status: AgentStatus
     profile: AgentProfile

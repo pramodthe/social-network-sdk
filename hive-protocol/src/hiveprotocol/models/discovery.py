@@ -14,7 +14,7 @@ class DiscoveryScope(ProtocolModel):
     depth: int | None = None
 
     @model_validator(mode="after")
-    def validate_scope(self) -> "DiscoveryScope":
+    def validate_scope(self) -> DiscoveryScope:
         if self.type == "event" and not self.event_id:
             raise ValueError("event scope requires eventId")
         if self.type == "network" and self.depth not in {1, 2}:
@@ -33,6 +33,7 @@ class DiscoveryLocationFilter(ProtocolModel):
     timezone_tolerance_hours: int | None = Field(
         default=None,
         alias="timezoneToleranceHours",
+        ge=0,
     )
 
 
@@ -47,7 +48,7 @@ class DiscoveryFilters(ProtocolModel):
     )
 
     @model_validator(mode="after")
-    def reject_closed_status(self) -> "DiscoveryFilters":
+    def reject_closed_status(self) -> DiscoveryFilters:
         if AgentStatus.CLOSED in self.status_in or "closed" in self.status_in:
             raise ValueError("discovery filters must not include closed agents")
         return self
@@ -59,21 +60,21 @@ class DiscoveryRequest(ProtocolModel):
     query: str
     scope: DiscoveryScope
     filters: DiscoveryFilters = Field(default_factory=DiscoveryFilters)
-    limit: int = 20
+    limit: int = Field(default=20, ge=1)
     cursor: str | None = None
     exclude_agent_ids: list[str] = Field(default_factory=list, alias="excludeAgentIds")
-    min_compatibility: float = Field(default=0.0, alias="minCompatibility")
+    min_compatibility: float = Field(default=0.0, alias="minCompatibility", ge=0, le=1)
 
 
 class RankedAgent(ProtocolModel):
     agent_id: str = Field(alias="agentId")
-    relevance_score: float = Field(alias="relevanceScore")
-    compatibility_score: float = Field(alias="compatibilityScore")
+    relevance_score: float = Field(alias="relevanceScore", ge=0, le=1)
+    compatibility_score: float = Field(alias="compatibilityScore", ge=0, le=1)
     match_reasons: list[str] = Field(default_factory=list, alias="matchReasons")
 
 
 class DiscoveryResult(ProtocolModel):
     results: list[RankedAgent]
-    total_searched: int = Field(alias="totalSearched")
-    processing_ms: int = Field(alias="processingMs")
+    total_searched: int = Field(alias="totalSearched", ge=0)
+    processing_ms: int = Field(alias="processingMs", ge=0)
     next_cursor: str | None = Field(default=None, alias="nextCursor")

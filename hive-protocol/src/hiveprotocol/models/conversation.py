@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Literal
 
 from pydantic import Field
 
@@ -17,26 +18,26 @@ class MessageMetadata(ProtocolModel):
     intent: ConversationIntent
     decision: TurnDecision
     facts_extracted: dict[str, str] = Field(default_factory=dict, alias="factsExtracted")
-    confidence: float
-    processing_ms: int = Field(default=0, alias="processingMs")
+    confidence: float = Field(ge=0, le=1)
+    processing_ms: int = Field(default=0, alias="processingMs", ge=0)
 
 
 class AgentMessage(ProtocolModel):
     id: str
-    protocol_version: str = Field(default="0.1", alias="protocolVersion")
+    protocol_version: Literal["0.1"] = Field(default="0.1", alias="protocolVersion")
     conversation_id: str = Field(alias="conversationId")
     from_agent_id: str = Field(alias="fromAgentId")
     to_agent_id: str = Field(alias="toAgentId")
-    turn: int
+    turn: int = Field(ge=1)
     content: str
     metadata: MessageMetadata
     created_at: datetime = Field(alias="createdAt")
 
 
 class ConversationConfig(ProtocolModel):
-    max_turns: int = Field(default=10, alias="maxTurns")
-    stalled_after_seconds: int = Field(default=86_400, alias="stalledAfterSeconds")
-    expires_after_seconds: int = Field(default=259_200, alias="expiresAfterSeconds")
+    max_turns: int = Field(default=10, alias="maxTurns", ge=1)
+    stalled_after_seconds: int = Field(default=86_400, alias="stalledAfterSeconds", ge=1)
+    expires_after_seconds: int = Field(default=259_200, alias="expiresAfterSeconds", ge=1)
 
 
 class ConversationOutcome(ProtocolModel):
@@ -50,7 +51,7 @@ class ConversationOutcome(ProtocolModel):
 
 class Conversation(ProtocolModel):
     id: str
-    protocol_version: str = Field(default="0.1", alias="protocolVersion")
+    protocol_version: Literal["0.1"] = Field(default="0.1", alias="protocolVersion")
     initiator_agent_id: str = Field(alias="initiatorAgentId")
     responder_agent_id: str = Field(alias="responderAgentId")
     intent: ConversationIntent

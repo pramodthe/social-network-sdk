@@ -6,3 +6,11 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+dist/
+build/
+.coverage
+htmlcov/
+
+# Local product planning notes that are not part of the public SDK.
+/mvp-1/
+/spec/

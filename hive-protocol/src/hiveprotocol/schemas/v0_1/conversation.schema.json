@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiveprotocol.io/schemas/v0.1/conversation.schema.json",
+  "title": "Conversation",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["id", "protocolVersion", "initiatorAgentId", "responderAgentId", "intent", "state", "createdAt", "updatedAt"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "protocolVersion": { "const": "0.1" },
+    "initiatorAgentId": { "type": "string", "minLength": 1 },
+    "responderAgentId": { "type": "string", "minLength": 1 },
+    "intent": { "$ref": "#/$defs/conversationIntent" },
+    "state": { "enum": ["initiated", "held", "active", "evaluating", "resolved", "stalled", "expired"] },
+    "config": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "maxTurns": { "type": "integer", "minimum": 1 },
+        "stalledAfterSeconds": { "type": "integer", "minimum": 1 },
+        "expiresAfterSeconds": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "pendingMatchFromAgentIds": { "type": "array", "items": { "type": "string" } },
+    "outcome": {
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "properties": {
+        "result": { "enum": ["match", "no_match", "blocked", "expired", "escalated"] },
+        "summary": { "type": "string" },
+        "matchReasons": { "type": "array", "items": { "type": "string" } },
+        "noMatchReasons": { "type": "array", "items": { "type": "string" } },
+        "keyFacts": { "type": "object", "additionalProperties": { "type": "string" } },
+        "recommendedAction": { "type": ["string", "null"] }
+      }
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "resolvedAt": { "type": ["string", "null"], "format": "date-time" }
+  },
+  "$defs": {
+    "conversationIntent": {
+      "enum": ["hiring", "being_hired", "networking", "partnerships", "mentoring", "being_mentored", "event_meeting"]
+    }
+  }
+}

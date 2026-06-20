@@ -18,7 +18,7 @@ This checklist tracks the work needed to turn the v0.1 protocol into a protocol 
 - [x] Configure Hatchling package discovery if needed.
 - [x] Add `tests/` with basic import, model validation, and lifecycle tests.
 - [x] Add `examples/payloads/` for valid and invalid protocol payload examples.
-- [ ] Add lint/format tooling once implementation files exist.
+- [x] Add lint/format tooling once implementation files exist.
 
 ## Phase 2: Protocol Models
 
@@ -44,7 +44,7 @@ This checklist tracks the work needed to turn the v0.1 protocol into a protocol 
 - [x] Implement bilateral `match` confirmation via `evaluating`.
 - [x] Implement unilateral terminal decisions for `no_match`, `constraint_hit`, and `escalate`.
 - [x] Implement stalled and expired transition validation.
-- [ ] Add transition table tests for every allowed and rejected transition.
+- [x] Add transition table tests for every allowed and rejected transition.
 
 ## Phase 5: Discovery and Gate Contracts
 
@@ -52,7 +52,7 @@ This checklist tracks the work needed to turn the v0.1 protocol into a protocol 
 - [x] Implement structured filter validation for status, location, role types, industries, seniority, and remote compatibility.
 - [x] Implement compatibility helper functions for constraints.
 - [x] Implement gate decision validation for `pass`, `hold`, `decline`, and `block`.
-- [ ] Add tests for closed agents, unsupported intents, and hard-constraint pre-checks.
+- [x] Add tests for closed agents, unsupported intents, and hard-constraint pre-checks.
 
 ## Phase 6: Static Conformance Fixtures
 
@@ -70,8 +70,8 @@ This checklist tracks the work needed to turn the v0.1 protocol into a protocol 
 - [x] Test strict turn ordering and reject racing/double turns.
 - [x] Test `gate.held` to human approve to `active`.
 - [x] Test `gate.held` to human decline/block to terminal outcome.
-- [ ] Test stalled and expired firing from a reference scheduler or worker.
-- [ ] Test invalid structured output retry and final `escalated` outcome.
+- [x] Test stalled and expired firing from a reference scheduler or worker.
+- [x] Test invalid structured output retry and final `escalated` outcome.
 - [x] Test disclosure-at-send with mock outputs that attempt to reveal `match`, `private`, or unapproved `on_approval` fields.
 - [x] Document which grounding/no-fabrication guarantees are machine-testable and which require implementation audit.
 
@@ -79,16 +79,16 @@ This checklist tracks the work needed to turn the v0.1 protocol into a protocol 
 
 - [x] Add a reference durable turn worker under `examples/reference/worker/`.
 - [x] Implement leases, retries, idempotency keys, and stale lease recovery in the reference worker.
-- [ ] Implement timeout scanning for `stalled` and `expired`.
-- [ ] Add a reference runtime adapter that validates structured turn output before message persistence.
-- [ ] Pick the first reference LLM provider only for the runtime example.
+- [x] Implement timeout scanning for `stalled` and `expired`.
+- [x] Add a reference runtime adapter that validates structured turn output before message persistence.
+- [x] Pick the first reference LLM provider only for the runtime example.
 - [x] Keep all reference dependencies under the `reference` optional extra.
 
 ## Phase 9: Optional Transport and Persistence Bindings
 
-- [ ] Add optional FastAPI routes under `examples/reference/api/`.
-- [ ] Add optional PostgreSQL schema under `examples/reference/postgres/`.
-- [ ] Add optional pgvector discovery example.
+- [x] Add optional FastAPI routes under `examples/reference/api/`.
+- [x] Add optional PostgreSQL schema under `examples/reference/postgres/`.
+- [x] Add optional pgvector discovery example.
 
 ## Phase 10: Release Readiness
 

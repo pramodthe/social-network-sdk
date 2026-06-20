@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiveprotocol.io/schemas/v0.1/event.schema.json",
+  "title": "HiveEvent",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["id", "protocolVersion", "type", "agentId", "payload", "createdAt"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "protocolVersion": { "const": "0.1" },
+    "type": {
+      "enum": [
+        "conversation.match",
+        "conversation.no_match",
+        "conversation.stalled",
+        "conversation.expired",
+        "conversation.escalated",
+        "gate.held",
+        "gate.blocked",
+        "discovery.completed"
+      ]
+    },
+    "agentId": { "type": "string", "minLength": 1 },
+    "conversationId": { "type": ["string", "null"] },
+    "payload": { "type": "object" },
+    "createdAt": { "type": "string", "format": "date-time" }
+  }
+}

@@ -21,7 +21,7 @@ HiveEventType = Literal[
 
 class HiveEvent(ProtocolModel):
     id: str
-    protocol_version: str = Field(default="0.1", alias="protocolVersion")
+    protocol_version: Literal["0.1"] = Field(default="0.1", alias="protocolVersion")
     type: HiveEventType
     agent_id: str = Field(alias="agentId")
     conversation_id: str | None = Field(default=None, alias="conversationId")

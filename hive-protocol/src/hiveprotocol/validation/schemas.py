@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import json
-from functools import lru_cache
-from pathlib import Path
+from functools import cache
+from importlib.resources import files
 from typing import Any
 
 from jsonschema import Draft202012Validator
@@ -13,12 +13,9 @@ class SchemaValidationError(ValueError):
     """Raised when a payload does not match a canonical schema."""
 
 
-SCHEMA_ROOT = Path(__file__).resolve().parents[3] / "schemas" / "v0.1"
-
-
-@lru_cache(maxsize=None)
+@cache
 def load_schema(name: str) -> dict[str, Any]:
-    schema_path = SCHEMA_ROOT / f"{name}.schema.json"
+    schema_path = files("hiveprotocol.schemas.v0_1").joinpath(f"{name}.schema.json")
     with schema_path.open("r", encoding="utf-8") as handle:
         return json.load(handle)
 
